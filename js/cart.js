@@ -1,48 +1,48 @@
 let cart = [];
 
 function addToCart(productId) {
-    const product = products.find(item => item.id === productId);
+  const product = products.find((item) => item.id === productId);
 
-    if (!product) {
-        return;
-    }
+  if (!product) {
+    return;
+  }
 
-    const cartItem = cart.find(item => item.id === productId);
+  const cartItem = cart.find((item) => item.id === productId);
 
-    if (cartItem) {
-        cartItem.quantity++;
-    } else {
-        cart.push({
-            ...product,
-            quantity: 1
-        });
-    }
+  if (cartItem) {
+    cartItem.quantity++;
+  } else {
+    cart.push({
+      ...product,
+      quantity: 1,
+    });
+  }
 
-    displayCart();
+  displayCart();
 }
 
 function removeFromCart(productId) {
-    cart = cart.filter(item => item.id !== productId);
+  cart = cart.filter((item) => item.id !== productId);
 
-    displayCart();
+  displayCart();
 }
 
 function displayCart() {
-    const cartItems = document.getElementById("cart-items");
-    const cartTotal = document.getElementById("cart-total");
+  const cartItems = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
 
-    cartItems.innerHTML = "";
+  cartItems.innerHTML = "";
 
-    let total = 0;
+  let total = 0;
 
-    cart.forEach(item => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
+  cart.forEach((item) => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
 
-        const cartItem = document.createElement("div");
-        cartItem.className = "cart-item";
+    const cartItem = document.createElement("div");
+    cartItem.className = "cart-item";
 
-        cartItem.innerHTML = `
+    cartItem.innerHTML = `
             <div>
                 <h4>${item.name}</h4>
                 <p>GHS ${item.price} x ${item.quantity}</p>
@@ -53,8 +53,8 @@ function displayCart() {
             </button>
         `;
 
-        cartItems.appendChild(cartItem);
-    });
+    cartItems.appendChild(cartItem);
+  });
 
-    cartTotal.textContent = total.toFixed(2);
+  cartTotal.textContent = total.toFixed(2);
 }
